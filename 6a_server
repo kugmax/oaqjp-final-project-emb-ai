@@ -4,7 +4,7 @@ from EmotionDetection.emotion_detection import emotion_detector
 app = Flask("just do it")
 
 @app.route("/emotionDetector")
-def emotionDetector():
+def detect_emotion():
     return emotion_detector(request.args.get("textToAnalyze"))
     
 if __name__ == "__main__":

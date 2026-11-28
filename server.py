@@ -1,11 +1,16 @@
-from flask import Flask
+from flask import Flask, request
 from EmotionDetection.emotion_detection import emotion_detector
 
 app = Flask("just do it")
 
 @app.route("/emotionDetector")
-def emotionDetector():
-    return emotion_detector(request.args.get("textToAnalyze"))
+def detect_emotion():
+    detected = emotion_detector(request.args.get("textToAnalyze"))
+    if (detected['dominant_emotion'] == None):
+        return "Invalid text! Please try again!"
+
+    return detected
     
+
 if __name__ == "__main__":
    app.run(debug=True)     
