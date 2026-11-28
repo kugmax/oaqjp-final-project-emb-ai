@@ -20,6 +20,5 @@ class TestEmportionPrediction(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()       
-        import unittest;
+    unittest.main()
 
