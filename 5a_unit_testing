@@ -1,6 +1,6 @@
 import unittest;
 
-from emotion_detection import emotion_detector
+from EmotionDetection.emotion_detection import emotion_detector
 
 class TestEmportionPrediction(unittest.TestCase): 
     def test_joy(self):
@@ -20,5 +20,5 @@ class TestEmportionPrediction(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
-
+    unittest.main()       
+        
