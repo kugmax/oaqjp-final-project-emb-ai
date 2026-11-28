@@ -28,7 +28,7 @@ def emotion_detector(text_to_analyze):
     dominant_emotion_key = max(emotions, key=emotions.get)
     
     emotions['dominant_emotion'] = dominant_emotion_key
-    print(emotions)
+    
     return emotions
 
   
