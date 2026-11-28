@@ -7,6 +7,7 @@ app = Flask("just do it")
 
 @app.route("/")
 def home():
+    """Home page"""
     return render_template("index.html")
 
 @app.route("/emotionDetector")
