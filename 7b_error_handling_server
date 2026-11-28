@@ -7,6 +7,7 @@ app = Flask("just do it")
 
 @app.route("/")
 def home():
+    """Home page"""
     return render_template("index.html")
 
 @app.route("/emotionDetector")
@@ -16,16 +17,8 @@ def detect_emotion():
     if detected['dominant_emotion'] is None:
         return "Invalid text! Please try again!"
 
-    resp = {
-        "joy" : detected['joy'],
-        "anger": detected['anger'],
-        "disgust": detected['disgust'],
-        "sadness": detected['sadness'],
-        "fear": detected['fear'],
-        "dominant_emotion": detected['dominant_emotion']
-    }
-
-    return resp
+    return "'joy': {}, 'anger': {}, 'disgust': {}, 'sadness': {}, 'fear': {}, 'dominant_emotion': {}".format(
+        detected['joy'], detected['anger'], detected['disgust'], detected['sadness'], detected['fear'], detected['dominant_emotion'])
 
 if __name__ == "__main__":
     app.run(debug=True)
